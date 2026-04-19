@@ -3,17 +3,61 @@
 # Build script for Chart Dashlet EspoCRM Extension
 # Packages manifest.json and files/ into chart-dashlet-extension.zip
 #
+# Always uses Python zipfile to guarantee forward-slash paths in the archive,
+# regardless of whether the build runs on Windows, WSL, macOS, or Linux.
+#
+
+set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
 OUTPUT_NAME="chart-dashlet-extension.zip"
 
-# Remove previous build artifact if it exists
 rm -f "$OUTPUT_NAME"
 
-# Package only manifest.json and files/ directory
-zip -r -9 "$OUTPUT_NAME" manifest.json files/
+python3 -c "
+import zipfile, os
 
-echo ""
-echo "Build complete: ${OUTPUT_NAME}"
+output = '${OUTPUT_NAME}'
+dirs_to_pack = ['files']
+if os.path.isdir('scripts'):
+    dirs_to_pack.append('scripts')
+
+with zipfile.ZipFile(output, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+    zf.write('manifest.json', 'manifest.json')
+    for pack_dir in dirs_to_pack:
+        for root, dirs, files in os.walk(pack_dir):
+            arc_dir = root.replace(os.sep, '/') + '/'
+            zf.write(root, arc_dir)
+            for f in files:
+                full_path = os.path.join(root, f)
+                arc_name = full_path.replace(os.sep, '/')
+                zf.write(full_path, arc_name)
+
+print()
+print('Build complete: ' + output)
+" || {
+    python -c "
+import zipfile, os
+
+output = '${OUTPUT_NAME}'
+dirs_to_pack = ['files']
+if os.path.isdir('scripts'):
+    dirs_to_pack.append('scripts')
+
+with zipfile.ZipFile(output, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+    zf.write('manifest.json', 'manifest.json')
+    for pack_dir in dirs_to_pack:
+        for root, dirs, files in os.walk(pack_dir):
+            arc_dir = root.replace(os.sep, '/') + '/'
+            zf.write(root, arc_dir)
+            for f in files:
+                full_path = os.path.join(root, f)
+                arc_name = full_path.replace(os.sep, '/')
+                zf.write(full_path, arc_name)
+
+print()
+print('Build complete: ' + output)
+"
+}
