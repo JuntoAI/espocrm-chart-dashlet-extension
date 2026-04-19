@@ -1,0 +1,22 @@
+{
+    "labels": {
+        "Empty": "– Empty –"
+    },
+    "options": {
+        "entityType": {
+            "": ""
+        },
+        "groupByField": {
+            "": ""
+        },
+        "chartType": {
+            "pie": "Pie",
+            "bar": "Bar"
+        }
+    },
+    "messages": {
+        "chartDashletNotConfigured": "Dashlet is not configured. Click the gear icon to set it up.",
+        "chartDashletLoadError": "Could not load chart data.",
+        "noEnumFields": "No enum fields available for this entity type."
+    }
+}

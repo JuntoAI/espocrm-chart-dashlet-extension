@@ -1,0 +1,7 @@
+[
+    {
+        "route": "/ChartDashlet/groupedCount",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\ChartDashlet\\Api\\GetGroupedCount"
+    }
+]

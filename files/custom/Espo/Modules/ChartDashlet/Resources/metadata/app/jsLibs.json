@@ -1,0 +1,7 @@
+{
+    "chart-dashlet-chart-js": {
+        "path": "client/custom/modules/chart-dashlet/lib/chart.umd.js",
+        "exportsTo": "window",
+        "exportsAs": "Chart"
+    }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "espocrm-chart-dashlet-extension",
+  "version": "1.0.0",
+  "description": "Configurable pie and bar chart dashlets for EspoCRM home dashboard",
+  "license": "MIT",
+  "author": "JuntoAI",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JuntoAI/espocrm-chart-dashlet-extension.git"
+  },
+  "scripts": {
+    "test": "jest --verbose",
+    "build": "bash build.sh"
+  },
+  "devDependencies": {
+    "fast-check": "^3.22.0",
+    "jest": "^29.7.0"
+  },
+  "dependencies": {
+    "chart.js": "^4.5.1"
+  }
+}

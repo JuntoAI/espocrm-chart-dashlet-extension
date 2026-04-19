@@ -1,0 +1,55 @@
+{
+    "view": "chart-dashlet:views/dashlets/chart",
+    "options": {
+        "view": "chart-dashlet:views/dashlets/options/chart",
+        "fields": {
+            "title": {
+                "type": "varchar",
+                "required": true
+            },
+            "entityType": {
+                "type": "enum",
+                "required": true,
+                "translation": "ChartDashlet.options.entityType"
+            },
+            "groupByField": {
+                "type": "enum",
+                "required": true,
+                "translation": "ChartDashlet.options.groupByField"
+            },
+            "chartType": {
+                "type": "enum",
+                "required": true,
+                "options": ["pie", "bar"],
+                "translation": "ChartDashlet.options.chartType"
+            },
+            "autorefreshInterval": {
+                "type": "enumFloat",
+                "options": [0, 0.5, 1, 2, 5, 10]
+            }
+        },
+        "defaults": {
+            "title": "Chart",
+            "chartType": "pie",
+            "autorefreshInterval": 0
+        },
+        "layout": [
+            {
+                "rows": [
+                    [
+                        {"name": "title"},
+                        {"name": "chartType"}
+                    ],
+                    [
+                        {"name": "entityType"},
+                        {"name": "groupByField"}
+                    ],
+                    [
+                        {"name": "autorefreshInterval"},
+                        false
+                    ]
+                ]
+            }
+        ]
+    }
+}
